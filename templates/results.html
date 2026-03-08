@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Resultados de Conteo de Plaquetas</title>
+        <link rel="stylesheet" href="/static/styles.css">
+        <link rel="icon" href="{{ url_for('static', filename='img/icono.png') }}" type="image/x-icon">
+        <!-- DataTables CSS -->
+        <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+        
+        <!-- jQuery y DataTables JS -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    </head>
+    <body>
+        <!-- Bloque de mensajes flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-messages">
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} flash-message">{{ message }}</div>
+            {% endfor %}
+            </div>
+        {% endif %}
+        {% endwith %}
+
+        <h1 style="text-align: center;">Resultados de Plaquetas</h1>
+        <div class="table-wrapper" style="display: flex; justify-content: center; padding: 20px;">
+            <div style="width: 1500%;">
+                <table id="resultsTable" class="display" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Conteo de Plaquetas</th>
+                            <th>Dengue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                        <tr>
+                            <td><img src="{{ url_for('static', filename='uploads/' + result.image_filename) }}" width="100" alt="Imagen"></td>
+                            <td>{{ result.platelet_count }}</td>
+                            <td>{{ result.dengue_status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="button-container" style="text-align: center;">
+            <a href="{{ url_for('export_csv') }}" class="button">Descargar CSV</a>
+            <a href="{{ url_for('logout') }}" class="button2">Cerrar sesión</a>
+        </div>
+        <div style="text-align: center;">
+            <a href="{{ url_for('dashboard') }}" class="button3">Atras</a>
+        </div>
+        
+        <script>
+            // Iniciar DataTables con paginación y 10 registros por página
+            $(document).ready(function() {
+                $('#resultsTable').DataTable({
+                    "pageLength": 5,
+                    "lengthChange": false,
+                    "searching": false,
+                    "language": {
+                        "paginate": {
+                            "next": "Siguiente",
+                            "previous": "Anterior"
+                        },
+                        "info": "Mostrando página _PAGE_ de _PAGES_"
+                    }
+                });
+            });
+            // Espera 3 segundos y luego oculta los mensajes flash
+            setTimeout(function() {
+            const flashMessages = document.querySelectorAll('.flash-message');
+            flashMessages.forEach(function(message) {
+                message.style.transition = 'opacity 0.5s ease';
+                message.style.opacity = '0';
+                setTimeout(() => message.remove(), 500); // Remueve el mensaje después de que desaparezca
+            });
+            }, 3000); // 3000 ms = 3 segundos
+        </script>
+    </body>
+</html>

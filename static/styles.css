@@ -1,0 +1,495 @@
+/* Estilos generales */
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  background-color: #f4f4f9;
+  color: #333;
+}
+.body1 {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #f4f4f9;
+  color: #333;
+}
+h1 {
+    color: #333;
+    text-align: center;
+    font-size: 55px;
+}
+h2 {
+    color: #333;
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Estilos del formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+input[type="file"] {
+    margin-bottom: 15px;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 300px;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Contenedor de resultados */
+.result-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: bold;
+    color: #333;
+}
+
+.result-container p {
+    border: 2px solid #000;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 300px;
+    margin: 10px auto;
+    text-align: center;
+}
+
+.result-container p1 {
+    color: #2629dc;
+}
+
+/* Estilo para el estado positivo de dengue */
+.positivo {
+    color: red;
+    font-weight: bold;
+}
+
+/* Contenedor general */
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Estilos del contenedor de la imagen de previsualización */
+.image-preview {
+    width: 400px;
+    height: 300px;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #fff;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    position: relative; /* Necesario para posicionar el spinner encima */
+
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 200%;
+    border-radius: 8px;
+}
+
+
+
+/* Imagen borrosa */
+.blur {
+    filter: blur(5px);
+}
+#loadingSpinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2; /* Asegura que el spinner esté encima de la imagen */
+    background: rgba(255, 255, 255, 0.8); /* Opcional: fondo semi-transparente */
+    border-radius: 8px;
+}
+/* Spinner de carga */
+@keyframes ldio-yzaezf3dcmj {
+    0% { opacity: 1 }
+    100% { opacity: -0 }
+  }
+  .ldio-yzaezf3dcmj div {
+    left: 50px;
+    top: 20px;
+    position: absolute;
+    animation: ldio-yzaezf3dcmj linear 1s infinite;
+    background: #0056b3;
+    width: 6px;
+    height: 12px;
+    border-radius: 2px / 4px;
+    transform-origin: 1px 30px;
+  }.ldio-yzaezf3dcmj div:nth-child(1) {
+    transform: rotate(0deg);
+    animation-delay: -0.9166666666666666s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(2) {
+    transform: rotate(30deg);
+    animation-delay: -0.8333333333333334s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(3) {
+    transform: rotate(60deg);
+    animation-delay: -0.75s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(4) {
+    transform: rotate(90deg);
+    animation-delay: -0.6666666666666666s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(5) {
+    transform: rotate(120deg);
+    animation-delay: -0.5833333333333334s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(6) {
+    transform: rotate(150deg);
+    animation-delay: -0.5s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(7) {
+    transform: rotate(180deg);
+    animation-delay: -0.4166666666666667s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(8) {
+    transform: rotate(210deg);
+    animation-delay: -0.3333333333333333s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(9) {
+    transform: rotate(240deg);
+    animation-delay: -0.25s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(10) {
+    transform: rotate(270deg);
+    animation-delay: -0.16666666666666666s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(11) {
+    transform: rotate(300deg);
+    animation-delay: -0.08333333333333333s;
+    background: #0056b3;
+  }.ldio-yzaezf3dcmj div:nth-child(12) {
+    transform: rotate(330deg);
+    animation-delay: 0s;
+    background: #0056b3;
+  }
+  .loadingio-spinner-spinner-2by998twmg8 {
+    width: 200px;
+    height: 200px;
+    display: inline-block;
+    overflow: hidden;
+    background: #ffffff;
+  }
+  .ldio-yzaezf3dcmj {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform: translateZ(0) scale(1);
+    backface-visibility: hidden;
+    transform-origin: 0 0; /* see note above */
+  }
+  .ldio-yzaezf3dcmj div { box-sizing: content-box; }
+
+
+.button-container {
+  display: flex;
+  justify-content: space-around; /* Para distribuir los botones equidistantemente */
+
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 5px;
+    background-color: #007bff; /* Color de fondo morado */
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px; /* Bordes redondeados */
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #0056b3; /* Color más oscuro al pasar el mouse */
+}
+
+.button2 {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 5px;
+  background-color: #c60404; /* Color de fondo morado */
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 5px; /* Bordes redondeados */
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.button2:hover {
+  background-color: #8a0000; /* Color más oscuro al pasar el mouse */
+}
+
+.button3 {
+  display: inline-block;
+  padding: 10px 20px;
+  margin: 5px;
+  background-color: #4bad13; /* Color de fondo morado */
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 5px; /* Bordes redondeados */
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.button3:hover {
+  background-color: #00680e; /* Color más oscuro al pasar el mouse */
+}
+
+/* Contenedor del formulario */
+.login-container {
+  text-align: center;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para efecto de elevación */
+  max-width: 400px;
+  width: 90%;
+}
+
+/* Estilo del título */
+.login-container h1 {
+  font-size: 2rem;
+  color: #333333;
+  margin-bottom: 1.5rem;
+}
+
+/* Estilo del formulario */
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estilo de las etiquetas */
+.login-form label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  text-align: left;
+  color: #555555;
+}
+
+/* Estilo de los campos de entrada */
+.login-form input {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+/* Estilo del botón */
+.login-form button {
+  padding: 0.75rem;
+  background-color: #007bff; /* Color azul para el botón */
+  color: #ffffff;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+/* Efecto hover para el botón */
+.login-form button:hover {
+  background-color: #0056b3; /* Azul más oscuro al pasar el ratón */
+}
+
+/* Contenedor del formulario de registro */
+.register-container {
+  text-align: center;
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+}
+
+/* Estilo del título */
+.register-container h1 {
+  font-size: 2rem;
+  color: #333333;
+  margin-bottom: 1.5rem;
+}
+
+/* Estilo del formulario de registro */
+.register-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estilo de las etiquetas */
+.register-form label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  text-align: left;
+  color: #555555;
+}
+
+/* Estilo de los campos de entrada */
+.register-form input {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid #cccccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+/* Estilo del botón */
+.register-form button {
+  padding: 0.75rem;
+  background-color: #007bff;
+  color: #ffffff;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+/* Efecto hover para el botón */
+.register-form button:hover {
+  background-color: #0056b3;
+}
+
+.flash-messages {
+  margin-bottom: 20px;
+  max-width: 400px;
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Estilo para alertas de éxito */
+.alert-success {
+  background-color: #d4edda;
+  color: #155724;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  border: 1px solid #c3e6cb;
+}
+
+/* Estilo para alertas de error */
+.alert-danger {
+  background-color: hsl(355, 70%, 91%);
+  color: #721c24;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  border: 1px solid #f5c6cb;
+}
+
+/* Estilo para alertas de error */
+.alert-info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  border: 1px solid #bee5eb;
+}
+
+table {
+  width: 50%;
+  margin: 0 auto; /* Centra la tabla en la página */
+  border-collapse: collapse; /* Elimina espacios entre las celdas */
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  overflow: hidden; /* Mantiene los bordes redondeados */
+}
+
+/* Estilo para el encabezado de la tabla */
+thead {
+  background-color: #4b9cd3; /* Color de fondo azul */
+  color: #ffffff; /* Texto blanco */
+}
+
+thead th {
+  padding: 12px;
+  font-size: 1rem;
+  text-align: center;
+
+}
+
+/* Estilo para las filas del cuerpo de la tabla */
+tbody tr:nth-child(even) {
+  background-color: #f2f2f2; /* Color de fondo alternado para filas pares */
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #ffffff; /* Color de fondo alternado para filas impares */
+}
+
+tbody td {
+  padding: 12px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #333333;
+  border-bottom: 1px solid #dddddd; /* Borde entre las filas */
+}
+
+/* Estilo para las imágenes */
+tbody img {
+  max-width: 100px;
+  height: auto;
+  border-radius: 5px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Efecto hover para resaltar la fila al pasar el ratón */
+tbody tr:hover {
+  background-color: #e0f7fa;
+}

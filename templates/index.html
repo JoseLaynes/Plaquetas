@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conteo de Plaquetas</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <h1>Conteo de Plaquetas</h1>
+    <div class="container">
+        <form id="uploadForm">
+            <h2>Sube una imagen</h2>
+            <input type="file" id="imageUpload" accept="image/*" required>
+            <button type="submit">Contar Plaquetas</button>
+        </form>
+        <div class="image-preview" id="imagePreview">
+            <!-- Imagen predeterminada -->
+            <img id="defaultImage" src="/static/img/not-img-muestra.jpg" alt="Imagen predeterminada">
+            <!-- Imagen de previsualización que se mostrará al subir un archivo -->
+            <img id="previewImage" src="#" alt="Imagen seleccionada" style="display: none;">
+            <!-- Spinner de carga -->
+            <!-- Spinner de carga superpuesto -->
+            <div id="loadingSpinner" class="loadingio-spinner-spinner-2by998twmg8" style="display: none;">
+                <div class="ldio-yzaezf3dcmj">
+                    <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="result-container">
+        <p><span>Número de Plaquetas:</span> <p1><span id="plateletCount"></p1></span></p>
+        <p><span>Dengue:</span> <p1><span id="dengueStatus"></p1></span></p>
+    </div>
+    <script>
+        document.getElementById("imageUpload").addEventListener("change", function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Ocultar la imagen predeterminada y mostrar la nueva imagen seleccionada
+                    document.getElementById("defaultImage").style.display = "none";
+                    document.getElementById("previewImage").src = e.target.result;
+                    document.getElementById("previewImage").style.display = "block";
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.getElementById("uploadForm").onsubmit = async function(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById("imageUpload").files[0];
+            const formData = new FormData();
+            formData.append("image", fileInput);
+            // Mostrar spinner y agregar filtro borroso a la imagen
+            document.getElementById("loadingSpinner").style.display = "flex";
+            document.getElementById("previewImage").classList.add("blur");
+            try {
+                const response = await fetch("http://127.0.0.1:5000/count-platelets", {
+                    method: "POST",
+                    body: formData
+                });
+                if (!response.ok) {
+                    throw new Error(`Error en la solicitud: ${response.status}`);
+                }
+                const data = await response.json();
+                const plateletCount = data.platelet_count;
+                const dengueStatusElement = document.getElementById("dengueStatus");
+                const dengueStatus = plateletCount < 7 ? 'Positivo' : 'Negativo';
+                if (dengueStatus === 'Positivo') {
+                    setTimeout(() => {
+                        dengueStatusElement.classList.add("positivo");
+                        document.getElementById("previewImage").classList.remove("blur");
+                        document.getElementById("loadingSpinner").style.display = "none";
+                        document.getElementById("plateletCount").innerText = plateletCount;
+                        dengueStatusElement.innerText = dengueStatus;
+                    }, 2000);
+                } else {
+                    setTimeout(() => {
+                        dengueStatusElement.classList.remove("positivo");
+                        document.getElementById("previewImage").classList.remove("blur");
+                        document.getElementById("loadingSpinner").style.display = "none";
+                        document.getElementById("plateletCount").innerText = plateletCount;
+                        dengueStatusElement.innerText = dengueStatus;
+                    }, 2000);
+                }
+            } catch (error) {
+                console.error("Error al contar plaquetas:", error);
+                document.getElementById("plateletCount").innerText = "";
+                document.getElementById("dengueStatus").innerText = "";
+                document.getElementById("loadingSpinner").style.display = "none";
+                document.getElementById("previewImage").classList.remove("blur");
+            }
+        };
+    </script>
+</body>
+</html>
